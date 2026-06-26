@@ -37,6 +37,7 @@ import com.google.samples.apps.nowinandroid.feature.interests.api.R
 @Composable
 fun InterestsScreen(
     onTopicClick: (String) -> Unit,
+    selectedTopicId: String?,
     modifier: Modifier = Modifier,
     viewModel: InterestsViewModel,
     shouldHighlightSelectedTopic: Boolean = false,
@@ -46,11 +47,8 @@ fun InterestsScreen(
     InterestsScreen(
         uiState = uiState,
         followTopic = viewModel::followTopic,
-        onTopicClick = {
-            // TODO: this violates SSOT, events should go through the ViewModel
-            viewModel.onTopicClick(it)
-            onTopicClick(it)
-        },
+        onTopicClick = onTopicClick,
+        selectedTopicId = selectedTopicId,
         shouldHighlightSelectedTopic = shouldHighlightSelectedTopic,
         modifier = modifier,
     )
@@ -62,6 +60,7 @@ internal fun InterestsScreen(
     followTopic: (String, Boolean) -> Unit,
     onTopicClick: (String) -> Unit,
     modifier: Modifier = Modifier,
+    selectedTopicId: String? = null,
     shouldHighlightSelectedTopic: Boolean = false,
 ) {
     Column(
@@ -79,7 +78,7 @@ internal fun InterestsScreen(
                     topics = uiState.topics,
                     onTopicClick = onTopicClick,
                     onFollowButtonClick = followTopic,
-                    selectedTopicId = uiState.selectedTopicId,
+                    selectedTopicId = selectedTopicId,
                     shouldHighlightSelectedTopic = shouldHighlightSelectedTopic,
                 )
 
@@ -104,7 +103,6 @@ fun InterestsScreenPopulated(
         NiaBackground {
             InterestsScreen(
                 uiState = InterestsUiState.Interests(
-                    selectedTopicId = null,
                     topics = followableTopics,
                 ),
                 followTopic = { _, _ -> },
